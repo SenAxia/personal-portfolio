@@ -1,0 +1,56 @@
+# système
+.DS_Store
+
+# fichiers Blender et rendus
+*.blend
+*.blend[0-9]
+/rendu-parasol-10-ans/
+
+# corbeille
+/_to_delete/
+
+# essais
+/images/gala-10-ans/_essais/
+
+# images et documents qu'aucune page du site n'utilise
+# (pour en remettre un en ligne : supprimer sa ligne ici)
+/images/Exploration/26_02.png
+/images/Exploration/ARABICA_coque_blanche.png
+/images/Exploration/ART.png
+/images/Exploration/Fichier 1.png
+/images/Exploration/GUY_.pdf
+/images/Exploration/Instagram post - 1.png
+/images/Exploration/MASK.png
+/images/Exploration/POST.jpg
+/images/Exploration/POST2.png
+/images/Exploration/PP.png
+/images/Exploration/awale.png
+/images/Exploration/board 2.png
+/images/Exploration/book.png
+/images/Exploration/cassettes polaroid.jpg
+/images/Exploration/code a bras le corps.pdf
+/images/Exploration/dream.png
+/images/Exploration/e1.png
+/images/Exploration/english poster.pdf
+/images/Exploration/first print.pdf
+/images/Exploration/god.png
+/images/Exploration/last.png
+/images/Exploration/llll3.png
+/images/Exploration/my bike 2.png
+/images/Exploration/my draw.png
+/images/Exploration/next post premises.jpg
+/images/Exploration/obvious thinker2.png
+/images/Exploration/p1.png
+/images/Exploration/stay focus.pdf
+/images/Exploration/street car.png
+/images/Exploration/ze chill.pdf
+/images/aybd/couverture.webp
+/images/gala-10-ans/00-visite-complete.jpg
+/images/gala-10-ans/00-visite-complete.mp4
+/images/gala-10-ans/02-la-fondation.mp4
+/images/gala-10-ans/06-la-tenue.jpg
+/images/gala-10-ans/poster-fondation.jpg
+/images/i-am-her/03-recherche-motifs.webp
+/images/i-am-her/17-stories.webp
+/images/projet1/poule.jpg
+/images/sorcieres Instagram story - 1.png

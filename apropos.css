@@ -1,0 +1,148 @@
+/* ==========================================================
+   PAGE ABOUT
+   1. Base : téléphone et tablette, tout est empilé
+   2. Téléphone seulement : tailles plus petites
+   3. Ordinateur : trois colonnes
+   Le logo, le menu, ABOUT en bas à droite et le footer sont
+   déjà réglés dans style.css et menu.css.
+   ========================================================== */
+
+
+/* ---------- 1. BASE (téléphone et tablette) ---------- */
+
+/* le <main> : ses blocs s'empilent, avec le même espace entre eux */
+.about {
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* le logo animé : un carré centré */
+.about .logo-texte {
+  order: -1;                 /* passe en premier, même s'il est 2e dans le HTML */
+  align-self: center;        /* centré en largeur */
+  width: 360px;              /* la hauteur suit toute seule (aspect-ratio: 1) */
+}
+
+/* la grande phrase */
+.about-titre {
+  max-width: 11em;           /* em = taille du texte : garde 3 lignes */
+  margin: 0 0 24px;
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* les paragraphes */
+.about p {
+  max-width: 430px;
+  margin: 0;
+}
+
+/* la phrase de disponibilité */
+.about .about-dispo { margin-top: 16px; }
+
+/* les deux boutons noirs, de même largeur */
+.about-boutons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 24px 0 48px;
+}
+
+.about-boutons a {
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;       /* le texte reste sur une ligne */
+  color: #fff;
+  background: #000;
+}
+
+.about-boutons a:hover { background: #404040; }
+
+/* les compétences : deux colonnes */
+.about-competences {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 24px;            /* 40px entre les lignes, 24px entre les colonnes */
+  font-size: 14px;
+}
+
+.about-competences h3 {
+  margin: 0 0 16px;
+  font-size: inherit;        /* même taille que la liste */
+  font-weight: 700;
+}
+
+/* mail et réseaux, en bas à gauche, en face de ABOUT */
+.about-contact {
+  position: relative;
+  z-index: 3;                /* au-dessus du fondu blanc du bas de l'écran */
+  align-self: flex-start;    /* pas plus large que son texte */
+  margin-top: 60px;
+  font-style: normal;        /* <address> est en italique par défaut */
+  text-transform: uppercase;
+}
+
+.about-contact a { display: block; }   /* un lien par ligne */
+
+/* les contacts prennent la place du copyright */
+.about-body footer { display: none; }
+
+
+/* ---------- 2. TÉLÉPHONE SEULEMENT ---------- */
+/* --petit et --marge viennent de :root, dans menu.css */
+@media (max-width: 600px) {
+  .about { gap: 40px; font-size: var(--petit); }
+  .about .logo-texte { width: 260px; }
+  .about-titre { font-size: clamp(26px, 7.7vw, 34px); margin-bottom: 20px; }
+  .about p { max-width: 330px; }
+  .about-boutons a,
+  .about-competences { font-size: var(--petit); }
+  .about-boutons a { padding: 8px 4px; }
+  .about-contact { margin-bottom: 4px; }   /* dernière ligne au niveau de ABOUT */
+}
+
+
+/* ---------- 3. ORDINATEUR ---------- */
+@media (min-width: 1025px) {
+  .about-body { padding-top: 0; }
+
+  .about {
+    display: grid;
+    /* texte, logo, texte : les deux côtés sont égaux, donc le logo est au centre */
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;                   /* centré en hauteur */
+    min-height: calc(100vh - 60px);        /* tout l'écran, moins les marges du body */
+    padding: 110px 0 140px;                /* place pour le menu en haut et ABOUT en bas */
+  }
+
+  /* le logo reprend sa place au milieu ; il suit la largeur ET la hauteur de l'écran */
+  .about .logo-texte {
+    order: 0;
+    width: min(32vw, 54vh);
+  }
+
+  .about-titre { font-size: clamp(30px, 2.9vw, 48px); }
+
+  /* la colonne de droite se colle au bord droit */
+  .about-infos {
+    justify-self: end;
+    max-width: 380px;
+  }
+
+  .about-boutons {
+    display: flex;                         /* boutons à la taille de leur texte */
+    flex-wrap: wrap;                       /* l'un sous l'autre s'il manque de place */
+    margin: 36px 0 44px;
+  }
+
+  .about-competences { grid-template-columns: auto auto; justify-content: space-between; }
+
+  .mobile-seulement,
+  .about-contact { display: none; }
+
+  .about-body footer { display: block; }
+}

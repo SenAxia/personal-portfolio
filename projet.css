@@ -1,0 +1,447 @@
+/* ---------- PAGES DE PROJET ---------- */
+/* Le reste du desktop est dans style.css. Tailles et marges du téléphone : voir :root dans menu.css */
+
+.footer-contact { display: none; }         /* CONTACT : tablette et mobile seulement */
+
+/* ---------- PROJET SUIVANT : TOUS LES ÉCRANS ---------- */
+/* NEXT, image, nom et type : un bloc centré, 75 % de la largeur de l'écran */
+.project-transition {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) fit-content(30%);
+  gap: 4px clamp(10px, 2.5vw, 40px);
+  width: 75vw;
+  margin: clamp(80px, 13vw, 180px) auto;
+}
+
+.project-transition-top,
+.project-transition-infos { display: contents; }
+
+.project-transition p,
+.project-transition h2 { margin: 0; }
+
+.project-transition figure {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.project-transition figure img { width: 100%; }
+
+.project-transition h2 {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  font-size: clamp(20px, 2.8vw, 40px);
+  line-height: 1;
+}
+
+.project-transition-infos p:first-child {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: start;
+}
+
+.project-transition-infos p:last-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.projects-block {
+  padding-bottom: 75px;
+}
+
+/* ---------- IMAGES : TOUS LES ÉCRANS ---------- */
+/* une <figure> = pleine largeur ; deux <figure class="demi"> à la suite = côte à côte */
+.p-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 50px;
+}
+
+.p-images > * { grid-column: 1 / -1; }
+.p-images .demi { grid-column: auto; }
+.p-images img { width: 100%; }
+.p-images video { display: block; width: 100%; height: auto; border-radius: 5px; }   /* vidéo muette en boucle */
+
+.p-images figcaption {
+  margin: 8px 0 24px;
+  font-size: 14px;
+  color: #707070;
+}
+
+/* pause de texte : le titre à gauche, comme les blocs Fonts */
+.p-texte {
+  display: flex;
+  gap: 48px;
+  margin: 72px 0;
+}
+
+.p-texte + .p-texte { margin-top: -40px; }     /* deux pauses à la suite */
+
+/* le kit Adobe n'a que Rubik 400 et 700 : le 500 vient d'ici */
+@font-face {
+  font-family: "rubik";
+  font-weight: 500;
+  src: url(./fonts/Rubik-Medium.woff2) format("woff2");
+}
+
+.p-texte h2 {
+  flex: 0 0 calc((100% - 3 * 48px) / 10);
+  margin: 0;
+  font-family: "rubik", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.p-texte p {
+  max-width: 30em;
+  margin: 0;                         /* même police et même taille que la description du projet */
+}
+
+/* écrans posés sur un fond clair, coupés en bas */
+.p-ecrans,
+.p-logo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5%;
+  aspect-ratio: 2.2 / 1;
+  padding: 5% 5% 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e9eae4;
+}
+
+.p-ecrans img { width: 25%; border-radius: 6% / 2.8%; }
+.demi .p-ecrans { aspect-ratio: 1; padding-top: 10%; }
+.demi .p-ecrans img { width: 52%; }
+.p-ecrans.site { aspect-ratio: 16 / 10; }
+.p-ecrans.site img { width: 84%; border-radius: 5px 5px 0 0; }
+
+/* le logo seul, puis ses déclinaisons */
+.p-logo { align-items: center; padding: 0; background: #f5f5f5; }
+.p-images .p-logo img { width: 34%; border-radius: 0; }
+
+/* un logo à côté d'une photo ; .bande : l'image touche les deux bords */
+.p-images .demi .p-logo { aspect-ratio: 1; background: #fff; border: 1px solid #e5e5e5; }
+.p-images .demi .p-logo img { width: 72%; }
+.p-images .demi .p-logo.bande { border: 0; background: #3d112c; }
+.p-images .demi .p-logo.bande img { width: 100%; max-width: none; }
+
+.p-logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.p-logos .p-logo { aspect-ratio: 3 / 2; }
+.p-images .p-logos img { width: 24%; }
+.p-images .p-logos img[src*="logo-blanc"] { width: 56%; }
+
+/* palette */
+.p-couleurs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 72px;
+}
+
+.p-couleurs span {
+  display: block;
+  height: 140px;
+  margin-bottom: 12px;
+  border-radius: 5px;
+}
+
+.p-couleurs p { margin: 0; font-size: 14px; }
+.p-couleurs p + p { margin-top: 4px; color: #707070; }
+
+/* palette avec matières : un aplat et une photo par couleur, à des hauteurs différentes */
+.p-palette {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 16px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.p-palette div { display: flex; flex-direction: column; height: 560px; }
+
+.p-palette p {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 64%;
+  margin: 0;
+  padding: 16px;
+  background: var(--couleur);
+  color: var(--texte-couleur);
+}
+
+.p-palette div:nth-child(2) p { height: 48%; }
+.p-palette div:nth-child(3) p { height: 26%; }
+.p-palette img { flex: 1; width: 100%; min-height: 0; object-fit: cover; border-radius: 0; }
+
+/* chiffres du projet : une carte par chiffre, le nombre en haut, l'explication en bas */
+.p-impact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 72px 0;
+  font-family: "rubik", sans-serif;
+  font-size: 16px;
+}
+
+.p-impact h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 16px;
+  font: 400 clamp(32px, 4vw, 56px)/1.1 "rubik", sans-serif;
+}
+
+.p-impact div {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(300px, 34vw, 520px);
+  padding: clamp(20px, 2.8vw, 40px);
+  border-radius: 5px;
+  background: #f5f5f3;
+}
+
+.p-impact p { max-width: 26em; margin: 0; color: #707070; }
+
+.p-impact p:first-child {                  /* le nombre */
+  margin-bottom: auto;
+  color: #000;
+  font-size: clamp(88px, 11vw, 168px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.p-impact h3 { margin: 40px 0 8px; font: inherit; }
+.p-impact h3 + p { min-height: 3.2em; }      /* deux lignes réservées : les titres restent alignés */
+
+/* ---------- CREDITS : TOUS LES ÉCRANS ---------- */
+/* sur ordinateur : le titre à gauche, les équipes à droite, comme les blocs Fonts */
+.credits {
+  display: flex;
+  gap: 48px;
+  margin-top: 50px;
+  font-size: 16px;
+}
+
+.credits-titre,
+.credits-groupe h3 {
+  margin: 0;
+  font-family: "rubik", sans-serif;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* même largeur que les titres « Fonts », pour que les textes soient alignés */
+.credits-titre { flex: 0 0 calc((100% - 3 * 48px) / 10); }
+
+/* autant de colonnes que la place le permet, 240px minimum chacune */
+.credits-groupes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 48px;
+}
+
+.credits-groupe h3 { color: #707070; }
+.credits dl { margin: 0; }
+.credits dt { margin-top: 16px; }
+.credits dd { margin: 0; }
+
+.credits a {
+  color: #707070;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.credits a:hover { color: #000; }
+
+@media (max-width: 1024px) {
+  .projects-block {
+    --texte: 14px;
+    --titre: 64px;
+    --client: 28px;
+    --espace: 16px;                        /* entre les images */
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--espace);
+    align-items: start;
+    font-size: var(--texte);
+  }
+
+  /* ces boîtes s'effacent : leur contenu se range directement dans la grille */
+  .p-first-line,
+  .p-first-line-r,
+  .p-first-line-l,
+  .p-images { display: contents; }
+
+  /* par défaut, chaque élément prend les deux colonnes */
+  .projects-block > *,
+  .p-first-line > p,
+  .p-name,
+  .p-first-line-r-client,
+  .p-deep-infos,
+  .p-images > * { grid-column: 1 / -1; }
+
+  /* l'ordre du template */
+  .p-name { order: 1; }
+  .p-first-line-r-client,
+  .p-first-line-l > p { order: 2; }
+  .p-images figure:first-child { order: 3; }
+  .p-first-line > p { order: 4; }
+  .p-deep-infos { order: 5; }
+  .p-images > * { order: 6; }
+  .p-images .remonte { order: 5; }         /* des images entre les infos et Challenge */
+  .p-fonts-outside { order: 7; }
+  .credits { order: 8; }
+  .project-transition { order: 9; }
+
+  /* 1. nom du projet */
+  .p-first-line .p-name {
+    margin-bottom: 32px;
+    font-size: var(--titre);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  /* 2. client à gauche, année à droite, sur la même ligne */
+  .p-first-line-r-client,
+  .p-first-line-l > p:first-of-type {
+    grid-row: 2;
+    margin-bottom: 14px;
+  }
+
+  .p-first-line-r-client { padding-right: 70px; }
+
+  .p-first-line-r-client p:last-of-type {
+    font-family: AfricanTypeface;
+    font-size: var(--client);
+    line-height: 1.1;
+  }
+
+  .p-first-line-l > p:first-of-type {
+    grid-column: 2;
+    justify-self: end;
+    align-self: end;
+  }
+
+  .p-first-line-l p:first-of-type {
+    color: #000;
+    font-size: inherit;
+  }
+
+  /* 3. texte et informations */
+  .p-first-line > p { margin: 10px 0 40px; }
+
+  .p-deep-infos {
+    grid-template-rows: none;
+    gap: 26px var(--espace);
+    margin-bottom: 36px;
+  }
+
+  /* 4. images : pleine largeur, ou côte à côte avec la classe demi (tablette seulement) */
+  .p-images figure { margin-bottom: var(--espace); }
+  .p-images .demi { grid-column: auto; }
+  .p-images .demi:first-child,
+  .p-images .demi:first-child + .demi { grid-column: 1 / -1; }   /* une page qui commence par une paire */
+  .p-images figcaption { margin-bottom: 8px; font-size: 13px; }
+
+  .p-texte { display: block; margin: 40px 0; }
+  .p-texte + .p-texte { margin-top: 0; }
+  .p-texte h2 { margin-bottom: 8px; font-size: inherit; }
+
+  .p-impact { gap: var(--espace); margin: 40px 0; font-size: inherit; }
+  .p-couleurs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 40px; }
+  .p-couleurs span { height: 96px; }
+  .p-palette { margin-bottom: var(--espace); }
+  .p-palette div { height: 400px; }
+  .p-palette p { padding: 14px; }
+
+  /* 5. typographies et crédits : titre au-dessus du texte */
+  .p-fonts-outside {
+    display: block;
+    margin-top: 24px;
+  }
+
+  .p-fonts-outside p { margin: 0; }
+  .p-fonts-outside .p-fonts-outside-content { margin: 4px 0 24px; }
+
+  /* crédits : titre au-dessus, une équipe sous l'autre */
+  .credits {
+    display: block;
+    margin-top: 24px;
+    font-size: inherit;
+  }
+
+  .credits-titre { margin-bottom: 16px; }
+
+  .credits-groupes {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* 6. pied de page : à la fin de la page, plus fixé à l'écran */
+  .project-body footer {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .project-body footer p { margin: 0; }
+  .footer-contact { display: block; }
+}
+
+@media (max-width: 600px) {
+  .project-body { padding-top: 90px; }     /* comme les autres pages */
+
+  .projects-block {
+    --texte: var(--petit);
+    --titre: var(--grand);
+    --client: var(--nom);
+    --espace: var(--marge);
+    padding-top: 0;
+  }
+
+  .p-first-line .p-name { margin-bottom: 30px; }
+
+  /* trois écrans : on les fait défiler au doigt, un seul reste entier */
+  .p-images figure:not(.demi) .p-ecrans:not(.site) {
+    justify-content: flex-start;
+    aspect-ratio: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 28px 28px 0;
+    gap: 16px;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 28px;
+    scrollbar-width: none;
+  }
+
+  .p-images figure:not(.demi) .p-ecrans:not(.site) img { flex: 0 0 62%; scroll-snap-align: start; }
+  .p-images .demi { grid-column: 1 / -1; }   /* une image par ligne, jamais côte à côte */
+  .p-impact { grid-template-columns: 1fr; }
+  .p-logo { aspect-ratio: 3 / 2; }
+  .p-images figure .p-logo img { width: 52%; }
+  .p-logos { grid-template-columns: 1fr; }
+  .p-palette { grid-template-columns: 1fr; }   /* une couleur, sa matière, puis la suivante */
+  .p-palette div { height: 340px; }
+  .p-first-line-r-client { padding-right: 50px; }
+
+  .project-body footer { font-size: var(--petit); }
+
+  /* pas de fondu blanc sur ces pages : la bande du bas couperait les images */
+  .project-body .barre-safari { display: none; }
+}

@@ -1,0 +1,20 @@
+/* Logo en caractères : taille, couleur et police se règlent en CSS normal. */
+.logo-texte {
+  width: min(100%, 640px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  color: #000;
+  /* n'importe quelle police, à condition qu'elle soit à chasse fixe */
+  font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+.logo-texte pre {
+  margin: 0;
+  font: inherit;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  white-space: pre;
+  user-select: none;
+  -webkit-user-select: none;
+}

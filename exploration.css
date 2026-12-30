@@ -1,0 +1,85 @@
+.galerie li { padding-bottom: 16px; }
+
+.galerie a { display: block; }
+
+.lightbox button:focus-visible { outline: none; }
+
+@media (hover: hover) {
+  .lightbox button:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+.lightbox.seule .lightbox-precedent,
+.lightbox.seule .lightbox-suivant { display: none; }
+
+/* ---------- LIGHTBOX SUR TABLETTE ET MOBILE ---------- */
+@media (max-width: 1024px) {
+
+  .lightbox { max-width: none; }
+
+  .lightbox img {
+    max-width: calc(100vw - 60px);
+    max-height: calc(100dvh - 180px);
+    border-radius: 5px;
+    touch-action: pan-y pinch-zoom;    /* le glissement change d'image */
+  }
+
+  /* texte blanc sans fond, comme sur desktop */
+  .lightbox button {
+    font-family: "rubik", sans-serif;
+    font-size: 14px;
+    line-height: 1.3;
+    padding: 10px 0;
+  }
+
+  .lightbox .lightbox-fermer { top: 34px; right: 30px; }
+
+  .lightbox .lightbox-precedent,
+  .lightbox .lightbox-suivant {
+    top: auto;
+    bottom: 28px;
+    transform: none;
+  }
+
+  .lightbox .lightbox-precedent { left: 30px; }
+  .lightbox .lightbox-suivant { right: 30px; }
+
+  .lightbox-compteur {
+    bottom: 38px;
+    font-size: 14px;
+    line-height: 1.3;
+    pointer-events: none;
+  }
+
+  html:has(.lightbox[open]) .barre-safari { display: none; }
+
+  /* rien ne se superpose à CLOSE, PREVIOUS et NEXT */
+  html:has(.lightbox[open]) :is(.menu-bouton, .filtres-bouton, h1, footer) { visibility: hidden; }
+
+  /* rien ne se superpose à CLOSE, PREVIOUS et NEXT */
+  .lightbox-ouverte :is(.menu-bouton, .filtres-bouton, h1, footer) { visibility: hidden; }
+}
+
+@media (max-width: 600px) {
+  /* deux colonnes */
+  .main-middle.galerie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--marge);
+  }
+
+  .galerie li { padding-bottom: var(--marge); }
+
+  .lightbox img { max-width: calc(100vw - 2 * var(--marge)); }
+
+  .lightbox button,
+  .lightbox-compteur { font-size: var(--petit); }
+
+  .lightbox .lightbox-fermer { top: var(--marge); right: var(--marge); }
+  .lightbox .lightbox-precedent { left: var(--marge); bottom: 12px; }
+  .lightbox .lightbox-suivant { right: var(--marge); bottom: 12px; }
+  .lightbox-compteur { bottom: 22px; }
+}
+
+/* au survol, les autres images s'estompent mais restent nettes */
+@media (hover: hover) {
+  .galerie:has(figure:hover) li:not(:has(figure:hover)) { filter: none; }
+}
