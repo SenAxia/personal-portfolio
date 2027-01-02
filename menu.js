@@ -180,11 +180,19 @@ menu.addEventListener('cancel', (e) => {
 });
 
 // lien vers une autre page : on la prévient qu'on arrive depuis le menu
+let viaMenu = false;
 liens.forEach((lien) => {
   lien.addEventListener('click', (e) => {
     if (lien === lienActuel || e.metaKey || e.ctrlKey || e.shiftKey) return;
     sessionStorage.setItem('depuis-menu', '1');
+    viaMenu = true;
   });
+});
+
+// menu.css demande au navigateur de garder l'ancienne page à l'écran le temps que
+// la nouvelle s'affiche ; ici on le refuse pour tous les liens qui ne sont pas dans le menu
+window.addEventListener('pageswap', (e) => {
+  if (!viaMenu) e.viewTransition?.skipTransition();
 });
 
 // lien de la page où l'on est déjà : on ferme simplement
@@ -198,6 +206,7 @@ petitEcran.addEventListener('change', (e) => {
   if (!e.matches) terminer();
 });
 window.addEventListener('pageshow', (e) => {
+  viaMenu = false;
   if (e.persisted) terminer();
 });
 
@@ -208,21 +217,23 @@ async function arriver() {
   if (!racine.classList.contains('depuis-menu')) return;
 
   if (petitEcran.matches && !mouvementReduit.matches) {
-    // on affiche tout de suite le menu ouvert, identique à la page précédente
+    // les lettres du menu sont dans menu.css : on les attend (quelques ms) avant d'afficher,
+    // sinon les mots disparaissent pendant une image
+    await Promise.race([
+      Promise.all([document.fonts.load('48px MenuTitre'), document.fonts.load('14px MenuTexte')]),
+      new Promise((fin) => setTimeout(fin, 400)),
+    ]).catch(() => {});
+
+    // le menu ouvert, identique à la page précédente
     ouvrir();
     animations.forEach((a) => a.finish());
     document.activeElement.blur();
     racine.classList.remove('depuis-menu');
 
-    // la police doit être prête pour mesurer la place du titre (1 s maximum)
-    await Promise.race([
-      document.fonts.load('48px AfricanTypeface'),
-      new Promise((fin) => setTimeout(fin, 1000)),
-    ]).catch(() => {});
-    // deux images d'attente : le menu ouvert est affiché avant de bouger
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    // un instant d'attente : le menu ouvert est affiché avant de bouger
+    setTimeout(() => {
       if (ouvert) basculer();
-    }));
+    }, 60);
   } else {
     racine.classList.remove('depuis-menu');
   }
