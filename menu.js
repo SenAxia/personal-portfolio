@@ -2,12 +2,23 @@
 (() => {
 
 // Les pages du menu, dans le MÊME ordre que .nav-pages
-const PAGES = [
-  ['PROJECTS', 'index.html'],
+const FR = document.documentElement.lang === 'fr';   // les pages -fr.html sont en lang="fr"
+const PAGES = FR ? [
+  ['PROJETS', 'index-fr.html'],
+  ['EXPLORATIONS', 'exploration-fr.html'],
+  ['À PROPOS', 'apropos-fr.html'],
+  ['CONTACT', 'contact-fr.html'],
+] : [
+  ['WORK', 'index.html'],
   ['EXPLORATIONS', 'exploration.html'],
   ['ABOUT', 'apropos.html'],
-  ['CONTACT', 'apropos.html'],
+  ['CONTACT', 'contact.html'],
 ];
+const FERMER = FR ? 'FERMER' : 'CLOSE';
+const FILTRER = FR ? 'FILTRES' : 'FILTERS';
+
+// EN et FR : les mêmes liens qu'en haut de la page, vers cette page dans l'autre langue
+const [lienEN, lienFR] = [...document.querySelectorAll('.nav-languages a')].map((a) => a.getAttribute('href'));
 
 const DUREE = 900;                                  // durée totale, en ms
 const COURBE = 'cubic-bezier(0.65, 0, 0.35, 1)';
@@ -25,7 +36,7 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="barre-safari" aria-hidden="true"></div>
   <div class="menu-fond" aria-hidden="true"></div>
   <dialog class="menu" aria-label="Menu" tabindex="-1" data-lenis-prevent>
-    <button type="button" class="menu-fermer">CLOSE</button>
+    <button type="button" class="menu-fermer">${FERMER}</button>
     <ul class="menu-pages">
       ${PAGES.map(([nom, url], i) => `
         <li><a href="${url}" ${i === pageActuelle ? 'aria-current="page"' : ''}>${nom}</a></li>
@@ -34,8 +45,8 @@ document.body.insertAdjacentHTML('beforeend', `
     <div class="menu-bas">
       <p>DAGBA PRÉCIEUX ©2026</p>
       <div class="menu-langues">
-        <a href="index-fr.html">FR</a>
-        <a href="index.html">EN</a>
+        <a href="${lienFR}" lang="fr">FR</a>
+        <a href="${lienEN}" lang="en">EN</a>
       </div>
     </div>
   </dialog>
@@ -224,13 +235,13 @@ if (filtres?.querySelector('button')) {
   const boutonFiltres = document.createElement('button');
   boutonFiltres.type = 'button';
   boutonFiltres.className = 'filtres-bouton';
-  boutonFiltres.textContent = 'FILTERS';
+  boutonFiltres.textContent = FILTRER;
   filtres.before(boutonFiltres);
 
   const montrer = (visible) => {
     filtres.classList.toggle('ouvert', visible);
     boutonFiltres.setAttribute('aria-expanded', String(visible));
-    boutonFiltres.textContent = visible ? 'CLOSE' : 'FILTERS';
+    boutonFiltres.textContent = visible ? FERMER : FILTRER;
   };
   montrer(false);
 

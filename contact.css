@@ -1,0 +1,337 @@
+/* ==========================================================
+   PAGE CONTACT
+   1. Base : téléphone et tablette, tout est empilé et droit
+   2. Téléphone seulement : tailles plus petites
+   3. Ordinateur : les deux feuilles penchées, l'une sur l'autre
+   Le logo, le menu et le titre fixe en bas à droite sont
+   réglés dans style.css et menu.css, comme sur les autres pages.
+   ========================================================== */
+
+
+/* ---------- 1. BASE (téléphone et tablette) ---------- */
+
+body.contact-body {
+  --bord: 30px;              /* marge à gauche et à droite */
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.contact {
+  flex-direction: column;
+  gap: 0;
+}
+
+/* le titre fixe ne gêne pas le clic sur ce qui passe dessous */
+.contact-body h1 { pointer-events: none; }
+.contact-body footer { left: var(--bord); }
+
+/* le fond noir du haut */
+.contact-haut {
+  padding: 180px var(--bord) 70px;
+  color: #fff;
+  background: #000;
+}
+
+.contact-titre {
+  max-width: 7em;            /* em = taille du texte : garde 2 lignes */
+  margin: 0;
+  font-size: 64px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* le fond noir continue derrière la feuille et s'arrête 60px avant son bas */
+.contact-fond {
+  --depasse: 60px;
+  margin-top: -1px;          /* évite un filet blanc entre les deux noirs */
+  padding: 0 var(--bord);
+  background: linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - var(--depasse));
+}
+
+/* la feuille blanche : le texte en haut, SEND sur sa propre ligne en bas */
+.contact-feuille {
+  position: relative;
+  z-index: 1;                /* son ombre tombe sur la fiche grise */
+  display: grid;
+  grid-template: 1fr auto / 1fr auto;
+  min-height: 360px;         /* au départ, puis elle s'allonge avec le texte */
+  background: #fff;
+  box-shadow: 2px 4px 8px rgb(0 0 0 / 0.25);
+}
+
+/* ::after est une copie invisible du texte, à la même place :
+   c'est elle qui donne sa hauteur à la feuille */
+.contact-feuille textarea,
+.contact-feuille::after {
+  grid-area: 1 / 1 / 2 / 3;
+  min-width: 0;
+  padding: 24px 24px 16px;
+  font-family: "rubik", sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.contact-feuille::after {
+  content: attr(data-texte) "\200b";   /* compte aussi la dernière ligne vide */
+  padding-right: 32px;       /* un peu plus étroit : jamais plus court que le vrai texte */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.contact-feuille textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  outline: none;             /* le curseur qui clignote suffit */
+  color: #000;
+  background: none;
+  resize: none;
+}
+
+.contact-feuille textarea::placeholder {
+  font-family: AfricanTypeface;
+  color: #767676;
+  opacity: 1;
+}
+
+.contact-feuille button {
+  grid-area: 2 / 2;
+  margin: 0 12px 14px 0;
+  padding: 10px;
+  border: 0;
+  border-radius: 5px;
+  font-family: AfricanTypeface;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #000;
+  background: none;
+  cursor: pointer;
+}
+
+.contact-feuille button:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+/* la phrase qui s'affiche après SEND */
+.contact-note {
+  grid-area: 2 / 1;
+  align-self: center;
+  margin: 0 12px 14px 24px;
+  font-size: 14px;
+}
+
+.contact-note a { text-decoration: underline; }
+
+/* la fiche grise : les crédits, collée sous la feuille */
+.contact-credits {
+  position: relative;
+  margin: 0 var(--bord);
+  padding: 56px 44px 64px;
+  overflow: hidden;          /* coupe le grand logo */
+  color: #fff;
+  background: #333;
+}
+
+.contact-credits h2 {
+  margin: 0 0 26px;
+  font-size: 56px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.contact-credits p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.contact-credits div { margin-left: 20px; }
+.contact-credits div + div { margin-top: 32px; }
+
+/* le logo est derrière le texte */
+.contact-credits h2,
+.contact-credits div { position: relative; z-index: 1; }
+
+.contact-credits svg {
+  position: absolute;
+  right: -50px;
+  bottom: -40px;
+  width: 290px;
+  height: auto;
+}
+
+/* mail et réseaux : les réseaux d'abord, le mail dessous */
+.contact-liens {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 48px;
+  padding: 60px var(--bord) 190px;   /* la place du titre fixe en bas */
+  font-style: normal;        /* <address> est en italique par défaut */
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.contact-liens a {
+  display: block;            /* un lien par ligne */
+  width: fit-content;
+}
+
+.contact h3 {
+  margin: 0 0 8px;
+  font-family: AfricanTypeface;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.contact .contact-credits h3 { margin-bottom: 2px; }
+
+@media (hover: hover) {
+  .contact a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+/* MENU : blanc sur le fond noir, noir sur le fond blanc */
+@media (max-width: 1024px) {
+  .contact-body .menu-bouton {
+    color: #000;
+    background: #fff;
+    mix-blend-mode: difference;
+  }
+}
+
+
+/* ---------- 2. TÉLÉPHONE SEULEMENT ---------- */
+/* --petit et --marge viennent de :root, dans menu.css */
+@media (max-width: 600px) {
+  body.contact-body { --bord: var(--marge); }
+
+  .contact-haut { padding: 170px var(--bord) 45px; }
+  .contact-titre { font-size: clamp(36px, 10.8vw, 48px); }
+
+  .contact-fond { --depasse: 40px; }
+  .contact-feuille { min-height: 240px; }
+  .contact-feuille textarea,
+  .contact-feuille::after { padding: 14px 16px 12px; font-size: 16px; }   /* 16px : Safari ne zoome pas */
+  .contact-feuille::after { padding-right: 24px; }
+  .contact-feuille button { margin: 0 4px 6px 0; font-size: 16px; }
+  .contact-note { margin: 0 8px 6px 16px; font-size: var(--petit); }
+
+  .contact-credits { padding: 38px 20px 56px; }
+  .contact-credits h2 { margin-bottom: 22px; font-size: clamp(34px, 10vw, 44px); }
+  .contact-credits p { font-size: 14px; }
+  .contact-credits div { margin-left: 13px; }
+  .contact-credits div + div { margin-top: 26px; }
+  .contact-credits svg { right: -42px; bottom: -22px; width: 165px; }
+
+  .contact-liens { gap: 38px; padding: 38px var(--bord) 130px; font-size: var(--petit); }
+  .contact h3 { margin-bottom: 5px; font-size: 11px; }
+}
+
+
+/* ---------- 3. ORDINATEUR ---------- */
+@media (min-width: 1025px) {
+  .contact {
+    /* --v = 1 % de la hauteur de l'écran, avec un minimum pour les fenêtres très basses */
+    --v: max(1vh, 6.4px);
+    display: block;
+    position: relative;
+    height: calc(100 * var(--v));
+    overflow: clip;
+  }
+
+  .contact-haut {
+    height: calc(56.9 * var(--v));
+    padding: calc(21 * var(--v)) var(--bord) 0;
+  }
+
+  .contact-titre {
+    max-width: none;
+    font-size: min(4.05vw, 6.5 * var(--v));
+    line-height: 1;
+  }
+
+  /* mail et réseaux remontent sous la grande phrase */
+  .contact-liens {
+    position: absolute;
+    top: calc(24.2 * var(--v) + min(4.05vw, 6.5 * var(--v)));
+    left: var(--bord);
+    flex-direction: row;
+    gap: 0;
+    padding: 0;
+    font-size: min(18px, 2.3 * var(--v));
+    color: #fff;
+  }
+
+  .contact-liens a { color: #fff; }
+  .contact-liens > div:first-child { width: 25.3vw; }
+  .contact h3 { margin-bottom: calc(0.9 * var(--v)); font-size: min(15px, 2 * var(--v)); }
+
+  /* la feuille blanche, penchée à gauche : taille fixe, un long texte défile au-dessus de SEND */
+  .contact-fond { display: contents; }
+  .contact-feuille::after { display: none; }
+
+  .contact-feuille {
+    position: absolute;
+    z-index: 0;
+    top: calc(45.8 * var(--v));
+    left: calc(var(--bord) + 5px);
+    width: 54vw;
+    height: calc(39.7 * var(--v));
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+    transform: rotate(-1.5deg);
+  }
+
+  .contact-feuille textarea { padding: calc(2.6 * var(--v)) 37px 0; }
+
+  .contact-feuille button {
+    margin: calc(1.5 * var(--v)) 22px calc(2.8 * var(--v)) 0;
+    padding: 9px 39px 11px;
+    color: #fff;
+    background: #000;
+  }
+
+  .contact-feuille button:hover { background: #404040; }
+  .contact-note { margin: 0 20px calc(1.3 * var(--v)) 37px; }
+
+  /* la fiche grise, penchée à droite, posée sur la feuille */
+  .contact-ombre {
+    position: absolute;
+    top: calc(35 * var(--v));
+    right: calc(var(--bord) + 50px);
+    width: 41.2vw;
+    height: calc(38.3 * var(--v));
+    filter: drop-shadow(6px 12px 9px rgb(0 0 0 / 0.55));
+  }
+
+  .contact-credits {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: calc(4 * var(--v)) 39px 0;
+    transform: rotate(2.4deg);
+  }
+
+  .contact-credits h2 { margin-bottom: calc(2.6 * var(--v)); font-size: min(4vw, 6.4 * var(--v)); }
+  .contact-credits p { font-size: min(18px, 2.2 * var(--v)); }
+  /* chaque groupe est un peu plus à droite que le précédent */
+  .contact-credits div { margin-left: 18px; }
+  .contact-credits div + div { margin: calc(3.2 * var(--v)) 0 0 30px; }
+  .contact .contact-credits h3 { margin-bottom: 0; }
+
+  .contact-credits svg {
+    right: -50px;
+    bottom: calc(-5.4 * var(--v));
+    width: auto;
+    height: calc(35 * var(--v));
+  }
+}
